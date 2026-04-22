@@ -8,8 +8,6 @@ const path = require("path");
 const app = express();
 
 // Middleware
-const cors = require("cors");
-
 app.use(
   cors({
     origin: [
@@ -31,11 +29,11 @@ const adminSession = session({
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: false,
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 24 * 60 * 60 * 1000,
-  },
+  secure: true,
+  sameSite: "none",
+  httpOnly: true,
+  maxAge: 24 * 60 * 60 * 1000,
+},
 });
 
 const userSession = session({
@@ -44,10 +42,11 @@ const userSession = session({
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: false,
-    httpOnly: true,
-    maxAge: 24 * 60 * 60 * 1000,
-  },
+  secure: true,
+  sameSite: "none",
+  httpOnly: true,
+  maxAge: 24 * 60 * 60 * 1000,
+},
 });
 
 app.use(express.json({ limit: "10mb" }));
