@@ -13,7 +13,8 @@ app.use(
     origin: [
       "http://localhost:3000",
       "http://localhost:3001",
-      "https://roms-admin-panel.vercel.app" 
+      "https://roms-admin-panel.vercel.app", 
+      "https://roms-user-panel.vercel.app" 
     ],
     credentials: true,
   })
