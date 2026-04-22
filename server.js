@@ -8,18 +8,22 @@ const path = require("path");
 const app = express();
 
 // Middleware
+const cors = require("cors");
+
 app.use(
   cors({
     origin: [
       "http://localhost:3000",
       "http://localhost:3001",
-      "https://roms-admin-panel.vercel.app", 
-      "https://roms-user-panel.vercel.app" 
+      "https://roms-admin-panel.vercel.app",
+      "https://roms-user-panel.vercel.app"
     ],
     credentials: true,
   })
 );
 
+// ✅ IMPORTANT LINE
+app.options("*", cors());
 // Sessions
 const adminSession = session({
   name: "admin.sid",
