@@ -14,7 +14,8 @@ app.use(
       "http://localhost:3000",
       "http://localhost:3001",
       "https://roms-admin-panel.vercel.app",
-      "https://roms-user-panel.vercel.app"
+      "https://roms-user-panel.vercel.app",
+      "https://roms-user-panel-4trv.vercel.app" // 🔥 ADD THIS
     ],
     credentials: true,
   })
